@@ -1,0 +1,26 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt ruff
+      - run: ruff check .
+      # Collect only: no indexer is configured and no request is made.
+      - name: collect tests
+        env:
+          NEWZNAB_TARGET_URL: ""
+          NEWZNAB_TARGET_KEY: ""
+        run: pytest --collect-only -q

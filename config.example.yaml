@@ -1,0 +1,14 @@
+# Copy to config.yaml (git-ignored) and fill in. ${VAR} is read from the
+# environment, so keys need not be written to the file.
+target:
+  name: MyIndexer
+  url: https://indexer.example/api
+  apikey: ${NEWZNAB_TARGET_KEY}
+references:
+  - name: ReferenceOne
+    url: https://reference-one.example/api
+    apikey: ${REF_ONE_KEY}
+  - name: ReferenceTwo
+    url: https://reference-two.example/api
+    apikey: ${REF_TWO_KEY}
+    extended: true
